@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type KeyboardEvent, type PointerEvent, } from "react";
 import { ArrowLeftRight, Check, Copy, Download, Pipette, Plus, X } from "lucide-react";
+import { useLocale, useTranslations } from "use-intl";
 import { CopyButton } from "../components/CopyButton";
 import { ValidationMessage } from "../components/ValidationMessage";
 import { saveBlob } from "../lib/save-file";
@@ -18,6 +19,8 @@ function Status({ pass, children }: {
     </span>);
 }
 export function ColorConverterTool() {
+    const locale = useLocale();
+    const t = useTranslations("tools.images.color-converter.tool");
     const [rgb, setRgb] = useState<RgbColor>({ r: 79, g: 95, b: 214 });
     const [hexInput, setHexInput] = useState("#4F5FD6");
     const [comparisonHex, setComparisonHex] = useState("#FFFFFF");
@@ -102,7 +105,7 @@ export function ColorConverterTool() {
             setError("");
         }
         catch {
-            setError("Enter a valid 3, 4, 6, or 8-digit HEX color.");
+            setError(t("errors.invalidHex"));
         }
     };
     const updateRgb = (key: keyof RgbColor, value: number) => {
@@ -152,7 +155,7 @@ export function ColorConverterTool() {
             setComparisonError("");
         }
         catch {
-            setComparisonError("Enter a valid comparison HEX color.");
+            setComparisonError(t("errors.invalidComparisonHex"));
         }
     };
     const swapContrastColors = () => {
@@ -180,7 +183,7 @@ export function ColorConverterTool() {
             };
         }).EyeDropper;
         if (!EyeDropperConstructor) {
-            setError("Screen color picking is not supported by this browser.");
+            setError(t("errors.eyeDropperUnsupported"));
             return;
         }
         try {
@@ -204,12 +207,12 @@ export function ColorConverterTool() {
         void saveBlob(blob, `color-${harmonyMode}.${format}`);
     };
     return (<div className="color-studio">
-      <section className="color-studio-main" aria-label="Color picker and values">
+      <section className="color-studio-main" aria-label={t("studioAriaLabel")}>
         <div className="visual-color-picker">
           <div className="color-section-heading">
             <div>
-              <h2>Pick a color</h2>
-              <p>Click or drag anywhere in the field, then fine-tune the hue.</p>
+              <h2>{t("pick.heading")}</h2>
+              <p>{t("pick.subheading")}</p>
             </div>
             <span className="selected-color-chip">
               <span style={{ backgroundColor: hex }} aria-hidden="true"/>
@@ -217,10 +220,10 @@ export function ColorConverterTool() {
             </span>
           </div>
 
-          <div className="saturation-value-picker" style={{
+          <div className="saturation-value-picker" data-theme-color-role="tool-output" style={{
             backgroundColor: `hsl(${hsv.h} 100% 50%)`,
-            backgroundImage: "linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent)",
-        }} role="slider" tabIndex={0} aria-label="Color saturation and brightness" aria-valuemin={0} aria-valuemax={100} aria-valuenow={hsv.s} aria-valuetext={`${hsv.s}% saturation, ${hsv.v}% brightness`} onKeyDown={handlePickerKeyDown} onPointerDown={(event) => {
+            backgroundImage: "linear-gradient(to top, var(--color-fixed-black), transparent), linear-gradient(to right, var(--color-on-emphasis), transparent)",
+        }} role="slider" tabIndex={0} aria-label={t("pick.satBrightAriaLabel")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={hsv.s} aria-valuetext={t("pick.satBrightValueText", { s: hsv.s, v: hsv.v })} onKeyDown={handlePickerKeyDown} onPointerDown={(event) => {
             event.currentTarget.setPointerCapture(event.pointerId);
             updateFromPointer(event);
         }} onPointerMove={(event) => {
@@ -231,25 +234,25 @@ export function ColorConverterTool() {
           </div>
 
           <label className="hue-control">
-            <span>Hue</span>
-            <output>{hsv.h}°</output>
-            <input type="range" min="0" max="360" value={hsv.h} aria-label="Hue" onChange={(event) => updateHsv({ ...hsv, h: Number(event.target.value) })}/>
+            <span>{t("hue.label")}</span>
+            <output>{t("hue.value", { degrees: hsv.h })}</output>
+            <input type="range" min="0" max="360" value={hsv.h} aria-label={t("hue.ariaLabel")} onChange={(event) => updateHsv({ ...hsv, h: Number(event.target.value) })}/>
           </label>
 
           <label className="hue-control alpha-control">
-            <span>Opacity</span>
+            <span>{t("opacity.label")}</span>
             <output>{Math.round(alpha * 100)}%</output>
-            <input type="range" min="0" max="100" value={Math.round(alpha * 100)} aria-label="Opacity" onChange={(event) => setAlpha(Number(event.target.value) / 100)}/>
+            <input type="range" min="0" max="100" value={Math.round(alpha * 100)} aria-label={t("opacity.ariaLabel")} onChange={(event) => setAlpha(Number(event.target.value) / 100)}/>
           </label>
 
           <div className="picked-color-row">
-            <label className="current-color-well" title="Open the system color picker">
-              <input type="color" aria-label="Open system color picker" value={hex} onChange={(event) => applyRgb(hexToRgb(event.target.value))}/>
+            <label className="current-color-well" title={t("systemPickerTitle")}>
+              <input type="color" aria-label={t("systemPickerAriaLabel")} value={hex} onChange={(event) => applyRgb(hexToRgb(event.target.value))}/>
               <span style={{ backgroundColor: hex }} aria-hidden="true"/>
             </label>
             <label className="color-text-field color-text-field-wide">
-              <span>Selected color</span>
-              <input aria-label="HEX" value={hexInput} spellCheck={false} onChange={(event) => setFromHex(event.target.value)} onBlur={() => {
+              <span>{t("selectedColorLabel")}</span>
+              <input aria-label={t("hexAriaLabel")} value={hexInput} spellCheck={false} onChange={(event) => setFromHex(event.target.value)} onBlur={() => {
             if (error) {
                 setHexInput(hex);
                 setError("");
@@ -258,24 +261,24 @@ export function ColorConverterTool() {
             </label>
             <CopyButton text={alpha < 1 ? hex8Value : hex} toolSlug="color-converter" className="color-icon-copy">
               <Copy size={17} aria-hidden="true"/>
-              <span>Copy</span>
+              <span>{t("copyLabel")}</span>
             </CopyButton>
           </div>
           <div className="color-picker-actions">
             <button type="button" className="secondary-button" onClick={pickFromScreen}>
               <Pipette size={16} aria-hidden="true"/>
-              Pick from screen
+              {t("pickFromScreen")}
             </button>
             <button type="button" className="secondary-button" onClick={saveCurrentColor}>
               <Plus size={16} aria-hidden="true"/>
-              Save color
+              {t("saveColor")}
             </button>
           </div>
           {savedColors.length ? (<div className="recent-colors">
-              <span>Saved colors</span>
+              <span>{t("savedColorsLabel")}</span>
               <div>
-                {savedColors.map((value) => (<button type="button" key={value} style={{ backgroundColor: value.slice(0, 7) }} aria-label={`Use saved color ${value}`} title={value} onClick={() => setFromHex(value)}/>))}
-                <button type="button" className="recent-colors-clear" onClick={() => setSavedColors([])}>Clear</button>
+                {savedColors.map((value) => (<button type="button" key={value} style={{ backgroundColor: value.slice(0, 7) }} aria-label={t("useSavedColorAriaLabel", { value })} title={value} onClick={() => setFromHex(value)}/>))}
+                <button type="button" className="recent-colors-clear" onClick={() => setSavedColors([])}>{t("clear")}</button>
               </div>
             </div>) : null}
           {error ? <ValidationMessage type="error" message={error}/> : null}
@@ -284,17 +287,17 @@ export function ColorConverterTool() {
         <div className="color-value-inspector">
           <div className="color-section-heading">
             <div>
-              <h2>Color values</h2>
-              <p>Edit any channel. Every format stays in sync.</p>
+              <h2>{t("values.heading")}</h2>
+              <p>{t("values.subheading")}</p>
             </div>
             <CopyButton text={allValues} toolSlug="color-converter" className="secondary-button">
               <Copy size={15} aria-hidden="true"/>
-              <span>Copy all</span>
+              <span>{t("values.copyAll")}</span>
             </CopyButton>
           </div>
 
           <fieldset className="color-channel-group">
-            <legend>RGB</legend>
+            <legend>{t("rgbLegend")}</legend>
             <div className="color-channel-grid">
               {(["r", "g", "b"] as const).map((key) => (<label key={key}>
                   <span>{key.toUpperCase()}</span>
@@ -304,21 +307,21 @@ export function ColorConverterTool() {
           </fieldset>
 
           <fieldset className="color-channel-group">
-            <legend>HSL</legend>
+            <legend>{t("hslLegend")}</legend>
             <div className="color-channel-grid">
               {(["h", "s", "l"] as const).map((key) => (<label key={key}>
                   <span>{key.toUpperCase()}</span>
                   <input type="number" min="0" max={key === "h" ? 360 : 100} aria-label={key.toUpperCase()} value={hsl[key]} onChange={(event) => updateHsl(key, Number(event.target.value))}/>
-                  <small>{key === "h" ? "°" : "%"}</small>
+                  <small>{key === "h" ? t("degreeUnit") : t("percentUnit")}</small>
                 </label>))}
             </div>
           </fieldset>
 
-          <div className="color-format-list" aria-label="Copyable color formats">
+          <div className="color-format-list" aria-label={t("copyableFormatsAriaLabel")}>
             {formats.map((format) => (<div key={format.label}>
                 <span>{format.label}</span>
                 <code>{format.value}</code>
-                <CopyButton text={format.value} toolSlug="color-converter" ariaLabel={`Copy ${format.label} value`}>
+                <CopyButton text={format.value} toolSlug="color-converter" ariaLabel={t("copyFormatAriaLabel", { label: format.label })}>
                   <Copy size={15} aria-hidden="true"/>
                 </CopyButton>
               </div>))}
@@ -329,29 +332,29 @@ export function ColorConverterTool() {
       <section className="contrast-workbench" aria-labelledby="contrast-heading">
         <div className="color-section-heading">
           <div>
-            <h2 id="contrast-heading">Contrast checker</h2>
-            <p>Test the selected color as text against a background.</p>
+            <h2 id="contrast-heading">{t("contrast.heading")}</h2>
+            <p>{t("contrast.subheading")}</p>
           </div>
           <button type="button" className="secondary-button contrast-swap" onClick={swapContrastColors}>
             <ArrowLeftRight size={16} aria-hidden="true"/>
-            Swap colors
+            {t("contrast.swap")}
           </button>
         </div>
 
         <div className="contrast-layout">
           <div className="contrast-colors">
             <div className="contrast-color-field">
-              <span>Foreground</span>
+              <span>{t("contrast.foreground")}</span>
               <div>
                 <i style={{ backgroundColor: hex }} aria-hidden="true"/>
                 <code>{alpha < 1 ? hex8Value : hex}</code>
               </div>
             </div>
             <label className="contrast-color-field">
-              <span>Background</span>
+              <span>{t("contrast.background")}</span>
               <div>
-                <input type="color" aria-label="Comparison color picker" value={comparisonHex} onChange={(event) => setComparison(event.target.value)}/>
-                <input aria-label="Comparison HEX" value={comparisonInput} spellCheck={false} onChange={(event) => setComparison(event.target.value)} onBlur={() => {
+                <input type="color" aria-label={t("contrast.comparisonPickerAriaLabel")} value={comparisonHex} onChange={(event) => setComparison(event.target.value)}/>
+                <input aria-label={t("contrast.comparisonHexAriaLabel")} value={comparisonInput} spellCheck={false} onChange={(event) => setComparison(event.target.value)} onBlur={() => {
             if (comparisonError) {
                 setComparisonInput(comparisonHex);
                 setComparisonError("");
@@ -363,24 +366,24 @@ export function ColorConverterTool() {
           </div>
 
           <div className="contrast-preview" style={{ color: rgbaValue, backgroundColor: comparisonHex }} aria-hidden="true">
-            <span style={{ color: previewLabelColor }}>Live preview</span>
-            <strong>The quick brown fox jumps over the lazy dog.</strong>
-            <small style={{ color: previewLabelColor }}>Small text remains readable when contrast is sufficient.</small>
+            <span style={{ color: previewLabelColor }}>{t("contrast.livePreview")}</span>
+            <strong>{t("contrast.previewSentence")}</strong>
+            <small style={{ color: previewLabelColor }}>{t("contrast.previewHint")}</small>
           </div>
 
           <div className="contrast-score">
-            <span>Contrast ratio</span>
-            <strong>{ratio.toFixed(2)}:1</strong>
-            <p>{ratio >= 4.5 ? "Good contrast for normal text" : "Increase contrast for normal text"}</p>
+            <span>{t("contrast.ratioLabel")}</span>
+            <strong>{t("contrast.ratioValue", { ratio: ratio.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) })}</strong>
+            <p>{ratio >= 4.5 ? t("contrast.goodContrast") : t("contrast.increaseContrast")}</p>
           </div>
 
           <div className="contrast-fix">
             <label>
-              Contrast target
+              {t("contrast.targetLabel")}
               <select value={contrastTarget} onChange={(event) => setContrastTarget(event.target.value)}>
-                <option value="3">AA large text, 3:1</option>
-                <option value="4.5">AA normal text, 4.5:1</option>
-                <option value="7">AAA normal text, 7:1</option>
+                <option value="3">{t("contrast.targetAALarge")}</option>
+                <option value="4.5">{t("contrast.targetAANormal")}</option>
+                <option value="7">{t("contrast.targetAAANormal")}</option>
               </select>
             </label>
             <div>
@@ -390,15 +393,15 @@ export function ColorConverterTool() {
             applyRgb(accessibleSuggestion);
             setAlpha(1);
         }}>
-                Use closest passing color
+                {t("contrast.useClosestPassing")}
               </button>
             </div>
-            {alpha < 1 ? <p>Contrast includes the selected opacity composited over this background.</p> : null}
+            {alpha < 1 ? <p>{t("contrast.opacityNote")}</p> : null}
           </div>
 
           <div className="contrast-standards">
-            <div><span>WCAG AA</span><Status pass={ratio >= 4.5}>Normal text</Status><Status pass={ratio >= 3}>Large text</Status></div>
-            <div><span>WCAG AAA</span><Status pass={ratio >= 7}>Normal text</Status><Status pass={ratio >= 4.5}>Large text</Status></div>
+            <div><span>{t("contrast.wcagAA")}</span><Status pass={ratio >= 4.5}>{t("contrast.normalText")}</Status><Status pass={ratio >= 3}>{t("contrast.largeText")}</Status></div>
+            <div><span>{t("contrast.wcagAAA")}</span><Status pass={ratio >= 7}>{t("contrast.normalText")}</Status><Status pass={ratio >= 4.5}>{t("contrast.largeText")}</Status></div>
           </div>
         </div>
       </section>
@@ -406,16 +409,20 @@ export function ColorConverterTool() {
       <section className="palette-section palette-workbench" aria-labelledby="palette-heading">
         <div className="color-section-heading">
           <div>
-            <h2 id="palette-heading">Tints and shades</h2>
-            <p>Select a swatch to continue editing it in the picker.</p>
+            <h2 id="palette-heading">{t("palette.heading")}</h2>
+            <p>{t("palette.subheading")}</p>
           </div>
         </div>
         <div className="palette-strip">
           {palette.map((color, index) => {
             const value = rgbToHex(color);
             const textColor = contrastRatio(color, WHITE) >= 4.5 ? "#FFFFFF" : "#111111";
-            const label = index < 4 ? `Tint ${4 - index}` : index === 4 ? "Current" : `Shade ${index - 4}`;
-            return (<button type="button" key={`${value}-${index}`} style={{ backgroundColor: value, color: textColor }} onClick={() => applyRgb(color)} aria-label={`Use ${value}`} title={`Use ${value}`}>
+            const label = index < 4
+                ? t("palette.tint", { n: 4 - index })
+                : index === 4
+                    ? t("palette.current")
+                    : t("palette.shade", { n: index - 4 });
+            return (<button type="button" key={`${value}-${index}`} style={{ backgroundColor: value, color: textColor }} onClick={() => applyRgb(color)} aria-label={t("palette.useColorAriaLabel", { value })} title={t("palette.useColorAriaLabel", { value })}>
                 <span>{label}</span>
                 <strong>{value}</strong>
               </button>);
@@ -426,31 +433,31 @@ export function ColorConverterTool() {
       <section className="palette-section harmony-workbench" aria-labelledby="harmony-heading">
         <div className="color-section-heading">
           <div>
-            <h2 id="harmony-heading">Color harmony</h2>
-            <p>Build related colors from the selected hue, then export a reusable palette.</p>
+            <h2 id="harmony-heading">{t("harmony.heading")}</h2>
+            <p>{t("harmony.subheading")}</p>
           </div>
           <div className="harmony-downloads">
             <button type="button" className="secondary-button" onClick={() => downloadPalette("css")}>
               <Download size={15} aria-hidden="true"/>
-              CSS
+              {t("harmony.downloadCss")}
             </button>
             <button type="button" className="secondary-button" onClick={() => downloadPalette("json")}>
               <Download size={15} aria-hidden="true"/>
-              JSON
+              {t("harmony.downloadJson")}
             </button>
           </div>
         </div>
-        <div className="segmented-control harmony-modes" aria-label="Harmony type">
-          <button type="button" className={harmonyMode === "complementary" ? "active" : ""} aria-pressed={harmonyMode === "complementary"} onClick={() => setHarmonyMode("complementary")}>Complementary</button>
-          <button type="button" className={harmonyMode === "analogous" ? "active" : ""} aria-pressed={harmonyMode === "analogous"} onClick={() => setHarmonyMode("analogous")}>Analogous</button>
-          <button type="button" className={harmonyMode === "triadic" ? "active" : ""} aria-pressed={harmonyMode === "triadic"} onClick={() => setHarmonyMode("triadic")}>Triadic</button>
+        <div className="segmented-control harmony-modes" aria-label={t("harmony.typeAriaLabel")}>
+          <button type="button" className={harmonyMode === "complementary" ? "active" : ""} aria-pressed={harmonyMode === "complementary"} onClick={() => setHarmonyMode("complementary")}>{t("harmony.complementary")}</button>
+          <button type="button" className={harmonyMode === "analogous" ? "active" : ""} aria-pressed={harmonyMode === "analogous"} onClick={() => setHarmonyMode("analogous")}>{t("harmony.analogous")}</button>
+          <button type="button" className={harmonyMode === "triadic" ? "active" : ""} aria-pressed={harmonyMode === "triadic"} onClick={() => setHarmonyMode("triadic")}>{t("harmony.triadic")}</button>
         </div>
         <div className="harmony-swatches">
           {harmony.map((color, index) => {
             const value = rgbToHex(color);
             const textColor = contrastRatio(color, WHITE) >= 4.5 ? "#FFFFFF" : "#111111";
-            return (<button type="button" key={`${value}-${index}`} style={{ backgroundColor: value, color: textColor }} onClick={() => applyRgb(color)} aria-label={`Use harmony color ${value}`}>
-                <span>{index === 0 ? "Source" : `Color ${index + 1}`}</span>
+            return (<button type="button" key={`${value}-${index}`} style={{ backgroundColor: value, color: textColor }} onClick={() => applyRgb(color)} aria-label={t("harmony.useHarmonyColorAriaLabel", { value })}>
+                <span>{index === 0 ? t("harmony.source") : t("harmony.color", { n: index + 1 })}</span>
                 <strong>{value}</strong>
               </button>);
         })}

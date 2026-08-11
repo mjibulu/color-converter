@@ -24,7 +24,7 @@
 }
 
 .visual-color-picker {
-  border-right: 1px solid var(--color-border);
+  border-inline-end: 1px solid var(--color-border);
 }
 
 .color-section-heading {
@@ -37,7 +37,7 @@
 
 .color-section-heading h2 {
   margin: 0 0 0.25rem;
-  font-size: 1.05rem;
+  font-size: 0.9375rem;
 }
 
 .color-section-heading p {
@@ -58,7 +58,7 @@
 .selected-color-chip > span {
   width: 18px;
   height: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.14);
+  border: 1px solid color-mix(in srgb, var(--color-fixed-black) 14%, transparent);
   border-radius: 5px;
 }
 
@@ -69,9 +69,9 @@
   overflow: hidden;
   touch-action: none;
   cursor: crosshair;
-  border: 1px solid rgba(0, 0, 0, 0.18);
+  border: 1px solid color-mix(in srgb, var(--color-fixed-black) 18%, transparent);
   border-radius: 10px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-on-emphasis) 12%, transparent);
 }
 
 .saturation-value-picker:focus-visible {
@@ -84,9 +84,9 @@
   width: 20px;
   height: 20px;
   pointer-events: none;
-  border: 3px solid #fff;
+  border: 3px solid var(--color-on-emphasis);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 2px 7px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-fixed-black) 50%, transparent), 0 2px 7px color-mix(in srgb, var(--color-fixed-black) 35%, transparent);
   transform: translate(-50%, -50%);
 }
 
@@ -97,7 +97,7 @@
   margin-top: 0.9rem;
   color: var(--color-text-muted);
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .hue-control output {
@@ -113,7 +113,7 @@
   padding: 0;
   cursor: pointer;
   appearance: none;
-  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  background: linear-gradient(to right, var(--color-spectrum-red), var(--color-spectrum-yellow), var(--color-spectrum-green), var(--color-spectrum-cyan), var(--color-spectrum-blue), var(--color-spectrum-magenta), var(--color-spectrum-red));
   border: 0;
   border-radius: 999px;
 }
@@ -122,19 +122,19 @@
   width: 22px;
   height: 22px;
   appearance: none;
-  border: 3px solid #fff;
+  border: 3px solid var(--color-on-emphasis);
   border-radius: 50%;
   background: transparent;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 2px 5px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-fixed-black) 45%, transparent), 0 2px 5px color-mix(in srgb, var(--color-fixed-black) 30%, transparent);
 }
 
 .hue-control input::-moz-range-thumb {
   width: 17px;
   height: 17px;
-  border: 3px solid #fff;
+  border: 3px solid var(--color-on-emphasis);
   border-radius: 50%;
   background: transparent;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 2px 5px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-fixed-black) 45%, transparent), 0 2px 5px color-mix(in srgb, var(--color-fixed-black) 30%, transparent);
 }
 
 .picked-color-row {
@@ -176,7 +176,7 @@
   gap: 0.35rem;
   color: var(--color-text-muted);
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .color-text-field input,
@@ -210,7 +210,7 @@
   margin-bottom: 0.55rem;
   color: var(--color-text);
   font-size: 0.85rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .color-channel-grid {
@@ -225,12 +225,12 @@
   gap: 0.3rem;
   color: var(--color-text-muted);
   font-size: 0.74rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .color-channel-grid small {
   position: absolute;
-  right: 2.15rem;
+  inset-inline-end: 2.15rem;
   bottom: 0.78rem;
   color: var(--color-text-muted);
   pointer-events: none;
@@ -257,7 +257,7 @@
 .color-format-list > div > span {
   color: var(--color-text-muted);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
 }
 
 .color-format-list code {
@@ -305,7 +305,7 @@
   gap: 0.35rem;
   color: var(--color-text-muted);
   font-size: 0.76rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .contrast-color-field > div {
@@ -322,7 +322,7 @@
   align-self: stretch;
   width: 42px;
   flex-shrink: 0;
-  border-right: 1px solid var(--color-border);
+  border-inline-end: 1px solid var(--color-border);
 }
 
 .contrast-color-field code {
@@ -355,14 +355,14 @@
 
 .contrast-preview > span {
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .contrast-preview strong {
   max-width: 28ch;
-  font-size: 1.05rem;
+  font-size: 0.9375rem;
   line-height: 1.4;
 }
 
@@ -383,7 +383,7 @@
 .contrast-standards > div > span {
   color: var(--color-text-muted);
   font-size: 0.72rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .contrast-score strong {
@@ -414,7 +414,7 @@
   align-items: center;
   gap: 0.3rem;
   font-size: 0.72rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .color-status.pass {
@@ -447,7 +447,7 @@
 .recent-colors > span {
   color: var(--color-text-muted);
   font-size: .72rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .recent-colors > div {
@@ -492,7 +492,7 @@
   gap: .35rem;
   color: var(--color-text-muted);
   font-size: .75rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .contrast-fix > div {
@@ -548,7 +548,7 @@
   padding: .85rem;
   border: 0;
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -558,7 +558,7 @@
 
 .harmony-swatches span {
   font-size: .7rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .harmony-swatches strong {
@@ -581,7 +581,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.7rem;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   border: 0;
   font-family: inherit;
@@ -593,7 +593,7 @@
 
 .palette-strip button span {
   font-size: 0.67rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .palette-strip button strong {
@@ -606,7 +606,7 @@
   }
 
 .visual-color-picker {
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--color-border);
   }
 
@@ -617,8 +617,8 @@
 .contrast-score {
     min-height: 140px;
     padding: 1rem 0;
-    border-right: 0;
-    border-left: 0;
+    border-inline-end: 0;
+    border-inline-start: 0;
   }
 }
 
@@ -727,4 +727,187 @@
 
 .random-settings-panel .secondary-button svg {
   width: 16px;
+}
+
+.color-studio {
+  font-size: 0.875rem;
+}
+
+.color-section-heading h2 {
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+.color-section-heading p {
+  font-size: 0.775rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.45;
+}
+
+.selected-color-chip {
+  font: var(--font-weight-medium) 0.725rem/1 ui-monospace,
+    "SFMono-Regular", Consolas, monospace;
+}
+
+.hue-control,
+.color-text-field,
+.contrast-color-field,
+.contrast-fix label {
+  font-size: 0.725rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.hue-control output {
+  font: var(--font-weight-medium) 0.725rem/1 ui-monospace,
+    "SFMono-Regular", Consolas, monospace;
+}
+
+.color-channel-group legend {
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.color-channel-grid label {
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.color-channel-grid small {
+  font-size: 0.65rem;
+}
+
+.color-text-field input,
+.color-channel-group input,
+.contrast-color-field input:not([type="color"]) {
+  height: 40px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-regular);
+}
+
+.color-icon-copy {
+  min-height: 40px;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.color-format-list > div {
+  min-height: 40px;
+}
+
+.color-format-list > div > span {
+  font-size: 0.675rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.color-format-list code {
+  font-size: 0.725rem;
+  font-weight: var(--font-weight-regular);
+}
+
+.color-format-list .copy-button {
+  min-width: 36px;
+  min-height: 30px;
+}
+
+.contrast-preview > span {
+  font-size: 0.65rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
+}
+
+.contrast-preview strong {
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+}
+
+.contrast-preview small {
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-regular);
+}
+
+.contrast-score > span,
+.contrast-standards > div > span {
+  font-size: 0.675rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.contrast-score strong {
+  font-size: clamp(1.125rem, 2.5vw, 1.45rem);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.025em;
+}
+
+.contrast-score p {
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.4;
+}
+
+.color-status {
+  font-size: 0.675rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.recent-colors > span {
+  font-size: 0.675rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.recent-colors-clear {
+  font-size: 0.675rem;
+  font-weight: var(--font-weight-regular);
+}
+
+.contrast-fix p {
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.4;
+}
+
+.harmony-swatches span {
+  font-size: 0.65rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.harmony-swatches strong {
+  font: var(--font-weight-medium) 0.725rem/1 ui-monospace,
+    "SFMono-Regular", Consolas, monospace;
+}
+
+.palette-strip button span {
+  font-size: 0.625rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.palette-strip button strong {
+  font: var(--font-weight-medium) 0.675rem/1 ui-monospace,
+    "SFMono-Regular", Consolas, monospace;
+}
+
+.color-control {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-regular);
+}
+
+.color-control > span:last-child {
+  min-height: 40px;
+}
+
+.random-settings-panel .secondary-button {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.color-studio strong {
+  font-weight: var(--font-weight-medium);
+}
+
+.color-section-heading p,
+.contrast-preview small,
+.contrast-score p,
+.contrast-fix p {
+  font-weight: var(--font-weight-regular);
 }
