@@ -16,10 +16,10 @@ test("color editing workflow stays local and synchronized", async ({
   await expect(page.getByRole("spinbutton", { name: "R" })).toHaveValue("255");
   await expect(page.getByText("rgb(255, 0, 0)")).toBeVisible();
 
+  const ratio = page.locator(".contrast-score strong");
+  const initialRatio = await ratio.textContent();
   await page.getByRole("slider", { name: "Opacity" }).fill("50");
-  await expect(
-    page.getByText(/Contrast includes the selected opacity/u),
-  ).toBeVisible();
+  await expect(ratio).not.toHaveText(initialRatio ?? "");
   await page.getByRole("button", { name: "Triadic" }).click();
   await expect(page.getByRole("button", { name: "Triadic" })).toHaveAttribute(
     "aria-pressed",

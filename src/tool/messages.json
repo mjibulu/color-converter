@@ -1,0 +1,99 @@
+{
+  "tools": {
+    "images": {
+      "color-converter": {
+        "tool": {
+          "studioAriaLabel": "Color picker and values",
+          "pick": {
+            "heading": "Color",
+            "subheading": "",
+            "satBrightAriaLabel": "Color saturation and brightness",
+            "satBrightValueText": "{s}% saturation, {v}% brightness"
+          },
+          "hue": {
+            "label": "Hue",
+            "ariaLabel": "Hue",
+            "value": "{degrees}°"
+          },
+          "degreeUnit": "°",
+          "percentUnit": "%",
+          "opacity": {
+            "label": "Opacity",
+            "ariaLabel": "Opacity"
+          },
+          "systemPickerTitle": "Color picker",
+          "systemPickerAriaLabel": "Open color picker",
+          "selectedColorLabel": "Selected",
+          "hexAriaLabel": "HEX",
+          "copyLabel": "Copy",
+          "pickFromScreen": "Pick from screen",
+          "saveColor": "Save",
+          "savedColorsLabel": "Saved colors",
+          "useSavedColorAriaLabel": "Use saved color {value}",
+          "clear": "Clear",
+          "errors": {
+            "invalidHex": "Enter a valid HEX color.",
+            "invalidComparisonHex": "Enter a valid HEX color.",
+            "eyeDropperUnsupported": "Screen color picking is unavailable."
+          },
+          "values": {
+            "heading": "Values",
+            "subheading": "",
+            "copyAll": "Copy all"
+          },
+          "rgbLegend": "RGB",
+          "hslLegend": "HSL",
+          "copyableFormatsAriaLabel": "Copyable color formats",
+          "copyFormatAriaLabel": "Copy {label} value",
+          "contrast": {
+            "heading": "Contrast",
+            "subheading": "",
+            "swap": "Swap",
+            "foreground": "Foreground",
+            "background": "Background",
+            "comparisonPickerAriaLabel": "Comparison color picker",
+            "comparisonHexAriaLabel": "Comparison HEX",
+            "livePreview": "Preview",
+            "previewSentence": "The quick brown fox jumps over the lazy dog.",
+            "previewHint": "",
+            "ratioLabel": "Contrast",
+            "ratioValue": "{ratio}:1",
+            "goodContrast": "Passes normal text",
+            "increaseContrast": "Increase contrast",
+            "targetLabel": "Target",
+            "targetAALarge": "AA large · 3:1",
+            "targetAANormal": "AA normal · 4.5:1",
+            "targetAAANormal": "AAA normal · 7:1",
+            "useClosestPassing": "Use passing color",
+            "opacityNote": "",
+            "wcagAA": "WCAG AA",
+            "wcagAAA": "WCAG AAA",
+            "normalText": "Normal text",
+            "largeText": "Large text"
+          },
+          "palette": {
+            "heading": "Tints and shades",
+            "subheading": "",
+            "tint": "Tint {n}",
+            "current": "Current",
+            "shade": "Shade {n}",
+            "useColorAriaLabel": "Use {value}"
+          },
+          "harmony": {
+            "heading": "Harmony",
+            "subheading": "",
+            "downloadCss": "CSS",
+            "downloadJson": "JSON",
+            "typeAriaLabel": "Harmony type",
+            "complementary": "Complementary",
+            "analogous": "Analogous",
+            "triadic": "Triadic",
+            "source": "Source",
+            "color": "Color {n}",
+            "useHarmonyColorAriaLabel": "Use harmony color {value}"
+          }
+        }
+      }
+    }
+  }
+}

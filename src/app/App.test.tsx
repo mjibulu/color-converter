@@ -35,9 +35,12 @@ describe("Color Picker & Converter", () => {
     );
 
     const opacity = screen.getByRole("slider", { name: "Opacity" });
+    const initialRatio = screen.getByText(/^\d+(?:\.\d+)?:1$/u).textContent;
     fireEvent.change(opacity, { target: { value: "50" } });
     expect(opacity).toHaveValue("50");
-    expect(screen.getByText(/Contrast includes the selected opacity/u)).toBeInTheDocument();
+    expect(screen.getByText(/^\d+(?:\.\d+)?:1$/u).textContent).not.toBe(
+      initialRatio,
+    );
   });
 
   it("recovers valid saved colors and ignores corrupt entries", async () => {
