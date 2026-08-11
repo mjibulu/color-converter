@@ -1,32 +1,34 @@
-# **TITLE**
+# __TITLE__
 
-**DESCRIPTION**
+__DESCRIPTION__
 
 [Features](#features) · [Usage](#usage) · [Run locally](#run-locally) · [Contributing](./.github/CONTRIBUTING.md) · [Licence](./LICENSE)
 
 ## Features
 
-**FEATURE_LIST**
+__FEATURE_LIST__
 
 ## Screenshot
 
+![__TITLE__ screenshot](./public/tool-preview.webp)
+
 ## Usage
 
-**HOW_TO_LIST**
+__HOW_TO_LIST__
 
 ## Browser support
 
 Works with current versions of Chrome/Chromium, Firefox, and Safari.
 
-**BROWSER_SUPPORT_NOTES**
+__BROWSER_SUPPORT_NOTES__
 
 ## Run locally
 
 You’ll need Git, Corepack, and Node.js 22.13.x or 24.x.
 
 ```bash
-git clone https://github.com/mjibulu/color-converter.git
-cd color-converter
+git clone https://github.com/mjibulu/__REPOSITORY__.git
+cd __REPOSITORY__
 corepack enable
 pnpm install --frozen-lockfile
 pnpm run dev
@@ -53,9 +55,9 @@ The production files are created in `dist/` and can be hosted on GitHub Pages, N
 
 The app runs in your browser and does not include analytics, ads, or telemetry.
 
-**STORAGE_DESCRIPTION**
+__STORAGE_DESCRIPTION__
 
-**BROWSER_API_DESCRIPTION**
+__BROWSER_API_DESCRIPTION__
 
 ## Contributing
 
